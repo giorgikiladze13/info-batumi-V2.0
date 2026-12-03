@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ka">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ბათუმის საკადასტრო რუკა</title>
+  <meta name="description" content="ბათუმის მუნიციპალიტეტის საკადასტრო რუკა: ნაკვეთის ფართობი, მისამართი, მესაკუთრეობა და დოკუმენტები საკადასტრო კოდით.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="map" aria-label="ბათუმის საკადასტრო რუკა"></div>
+
+  <h1 class="visually-hidden">ბათუმის საკადასტრო რუკა</h1>
+
+  <form class="topsearch" id="searchForm" autocomplete="off" role="search">
+    <label for="q">საკადასტრო კოდი:</label>
+    <input id="q" name="q" type="search" placeholder="05.22.45.009" enterkeyhint="search" inputmode="text">
+    <button type="submit" class="topsearch-btn" aria-label="ძებნა" title="ძებნა">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+  </form>
+
+  <!-- Left column: two independent windows, parcel information on top, zone information below -->
+  <div class="side" id="side" hidden>
+    <aside class="panel parcel-panel" id="panel" hidden aria-label="ნაკვეთის ინფორმაცია">
+      <div class="panel-bar">
+        <span>ნაკვეთის ინფორმაცია</span>
+        <div class="panel-bar-actions">
+          <button type="button" class="panel-collapse" data-collapse aria-label="დაკეცვა" title="დაკეცვა">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="panel-collapse panel-close" id="panelClose" aria-label="ნაკვეთის ინფორმაციის დახურვა" title="დახურვა">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="panel-body" id="panelBody" aria-live="polite"></div>
+
+      <footer class="panel-foot">
+        მონაცემების წყარო: <a href="https://maps.gov.ge" target="_blank" rel="noopener">maps.gov.ge</a> (საჯარო რეესტრი). ინფორმაცია არ წარმოადგენს ოფიციალურ ამონაწერს.
+      </footer>
+    </aside>
+
+    <aside class="panel zone-panel" id="zonePanel" hidden aria-label="ზონის ინფორმაცია">
+      <div class="panel-bar">
+        <span>ზონის ინფორმაცია</span>
+        <div class="panel-bar-actions">
+          <button type="button" class="panel-collapse" data-collapse aria-label="დაკეცვა" title="დაკეცვა">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="panel-collapse panel-close" id="zonePanelClose" aria-label="ზონის ინფორმაციის დახურვა" title="დახურვა">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="panel-body" id="zoneBody" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <button type="button" class="panel-open" id="panelOpen" hidden aria-controls="side" aria-label="ნაკვეთის და ზონის ინფორმაციის გაშლა" title="ნაკვეთის და ზონის ინფორმაცია">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <!-- folded map -->
+      <path d="M3 8.5 10 6l8 2.5 7-2.5v17.5L18 26l-8-2.5-7 2.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M10 6v17.5M18 8.5V26" fill="none" stroke="currentColor" stroke-width="2"/>
+      <!-- info badge -->
+      <circle cx="24" cy="22" r="7" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+      <circle cx="24" cy="18.6" r="1.15" fill="var(--on-accent)"/>
+      <path d="M24 21v4.4" stroke="var(--on-accent)" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </button>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="zoning-data.js"></script>
+  <script src="sea-data.js"></script>
+  <script src="streets-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
